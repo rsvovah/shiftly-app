@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiftly - Smart Shift Tracking for Agency Workers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --success: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9ff;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 200px;
+            height: 200px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .highlight {
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(247, 37, 133, 0.4);
+            margin-top: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(247, 37, 133, 0.6);
+            background-color: #ff3a9d;
+        }
+
+        /* Main Content */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 100px;
+            height: 5px;
+            background-color: var(--accent);
+            margin: 0.5rem auto;
+            border-radius: 5px;
+        }
+
+        /* Problem/Solution Section */
+        .problem-solution {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .problem-card {
+            border-top: 6px solid var(--accent);
+        }
+
+        .solution-card {
+            border-top: 6px solid var(--success);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        /* Data Flow Section */
+        .data-flow-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .flow-title {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 2.5rem;
+            font-size: 1.8rem;
+        }
+
+        .flow-diagram {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .flow-step {
+            background: linear-gradient(to bottom right, var(--primary-light), var(--primary));
+            color: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            width: 180px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .flow-step:not(:last-child)::after {
+            content: "→";
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .flow-step-number {
+            display: inline-block;
+            background-color: var(--accent);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            line-height: 40px;
+            margin-bottom: 0.8rem;
+            font-weight: bold;
+        }
+
+        .flow-legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .legend-user {
+            background-color: var(--success);
+        }
+
+        .legend-app {
+            background-color: var(--primary);
+        }
+
+        .legend-premium {
+            background-color: var(--accent);
+        }
+
+        /* Core Files Section */
+        .core-files {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .file-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border-left: 6px solid var(--primary-light);
+            transition: all 0.3s ease;
+        }
+
+        .file-card:hover {
+            border-left-color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .file-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .file-icon {
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        .file-name {
+            font-family: monospace;
+            background-color: #f1f3ff;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            color: var(--secondary);
+        }
+
+        .file-purpose {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .responsibilities {
+            list-style-type: none;
+        }
+
+        .responsibilities li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #eee;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .responsibilities li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        /* Features Section */
+        .features {
+            background: linear-gradient(135deg, #f8f9ff, #eef1ff);
+            border-radius: var(--border-radius);
+            padding: 4rem;
+            margin-top: 3rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(to bottom right, var(--primary-light), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        /* App Screenshots Section */
+        .screenshots-showcase {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+        }
+        
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .screenshot-item {
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .screenshot-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .screenshot-item img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            border: 4px solid white;
+            transition: all 0.3s ease;
+        }
+        
+        .screenshot-item:hover img {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .screenshot-item p {
+            margin-top: 1rem;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+        
+        .screenshot-item strong {
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+        
+        /* Roadmap Section */
+        .roadmap-section {
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+            border-radius: var(--border-radius);
+            padding: 4rem;
+            margin-top: 2rem;
+        }
+        
+        .roadmap-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .roadmap-table th {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            text-align: left;
+            font-size: 1.3rem;
+        }
+        
+        .roadmap-table td {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+        
+        .roadmap-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .roadmap-phase {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .roadmap-phase.now {
+            color: var(--accent);
+        }
+        
+        .roadmap-phase.next {
+            color: var(--primary);
+        }
+        
+        .roadmap-phase.later {
+            color: var(--success);
+        }
+        
+        .roadmap-features {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .roadmap-features li {
+            padding: 0.5rem 0;
+            padding-left: 1.8rem;
+            position: relative;
+        }
+        
+        .roadmap-features li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .roadmap-features li.premium:before {
+            color: var(--accent);
+        }
+        
+        .roadmap-features li.technical:before {
+            color: var(--success);
+        }
+        
+        .roadmap-features li.b2b:before {
+            color: var(--secondary);
+        }
+        
+        .roadmap-goal {
+            background-color: #f0f7ff;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        /* B2B Opportunity Section */
+        .b2b-opportunity {
+            background: linear-gradient(135deg, #f0f4ff, #e6ebff);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .b2b-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .b2b-point {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .b2b-point h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        /* Action Plan Section */
+        .action-plan {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            margin-top: 3rem;
+        }
+        
+        .action-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .action-step {
+            flex: 1;
+            min-width: 250px;
+            background: #f8f9ff;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border-top: 5px solid var(--success);
+        }
+        
+        .action-step-number {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            line-height: 40px;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-section h3 {
+            color: var(--success);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--success);
+        }
+
+        .copyright {
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .flow-step:not(:last-child)::after {
+                content: "↓";
+                right: 50%;
+                transform: translateX(50%);
+                top: auto;
+                bottom: -25px;
+            }
+            
+            .flow-diagram {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .features, .roadmap-section, .b2b-opportunity {
+                padding: 2rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            .roadmap-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>Shiftly</h1>
+                <p class="tagline">Smart shift tracking for <span class="highlight">agency workers</span> who juggle multiple employers</p>
+                <p>Never miss payment for hours worked with our intuitive shift logging app designed specifically for nurses, caregivers, and agency professionals.</p>
+                <a href="#features" class="cta-button">Explore Features <i class="fas fa-arrow-down"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Problem & Solution -->
+    <section id="problem-solution">
+        <div class="container">
+            <h2 class="section-title">The Problem & Our Solution</h2>
+            <div class="problem-solution">
+                <div class="card problem-card">
+                    <div class="card-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>The Challenge</h3>
+                    <p>Agency workers like nurses often work for multiple organizations simultaneously, making it difficult to track hours across different employers. This leads to:</p>
+                    <ul class="responsibilities" style="margin-top: 1rem;">
+                        <li>Lost hours and unpaid work</li>
+                        <li>Complex payroll reconciliation</li>
+                        <li>Difficulty proving hours worked</li>
+                        <li>Manual spreadsheet management</li>
+                        <li>No centralized record keeping</li>
+                    </ul>
+                </div>
+                
+                <div class="card solution-card">
+                    <div class="card-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Shiftly's Solution</h3>
+                    <p>A comprehensive Flutter app that simplifies shift tracking, automates calculations, and ensures you get paid for every minute worked:</p>
+                    <ul class="responsibilities" style="margin-top: 1rem;">
+                        <li>Centralized shift logging across all agencies</li>
+                        <li>Automatic rate calculation and earnings tracking</li>
+                        <li>Exportable reports for payroll verification</li>
+                        <li>Organization and site management</li>
+                        <li>Premium features for power users</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Flow -->
+    <section id="data-flow">
+        <div class="container">
+            <h2 class="section-title">How Shiftly Works</h2>
+            
+            <div class="data-flow-container">
+                <h3 class="flow-title">🔀 Shift Creation Flow</h3>
+                <div class="flow-diagram">
+                    <div class="flow-step">
+                        <div class="flow-step-number">1</div>
+                        <h4>User Input</h4>
+                        <p>Date/Time selection</p>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-number">2</div>
+                        <h4>Validation</h4>
+                        <p>Org/Site verification</p>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-number">3</div>
+                        <h4>Rate Calculation</h4>
+                        <p>Type detection</p>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-number">4</div>
+                        <h4>Database Insert</h4>
+                        <p>Shift Table update</p>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-number">5</div>
+                        <h4>UI Update</h4>
+                        <p>Dashboard refresh</p>
+                    </div>
+                </div>
+                
+                <h3 class="flow-title" style="margin-top: 4rem;">📊 Export Flow</h3>
+                <div class="flow-diagram">
+                    <div class="flow-step">
+                        <div class="flow-step-number">1</div>
+                        <h4>Date Range</h4>
+                        <p>User selects period</p>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-number">2</div>
+                        <h4>Filter Shifts</h4>
+                        <p>Database query</p>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-number">3</div>
+                        <h4>Generate Report</h4>
+                        <p>PDF/CSV creation</p>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-number">4</div>
+                        <h4>Check Limits</h4>
+                        <p>Premium verification</p>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-number">5</div>
+                        <h4>Export/Share</h4>
+                        <p>File sharing</p>
+                    </div>
+                </div>
+                
+                <div class="flow-legend">
+                    <div class="legend-item">
+                        <div class="legend-color legend-user"></div>
+                        <span>User Action</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-app"></div>
+                        <span>App Processing</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-premium"></div>
+                        <span>Premium Feature</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Files -->
+    <section id="core-files">
+        <div class="container">
+            <h2 class="section-title">🎯 Core Architecture</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; color: var(--gray); font-size: 1.1rem;">Shiftly is built with a clean, modular architecture. Here are the key files that power the app:</p>
+            
+            <div class="core-files">
+                <!-- File Card 1 -->
+                <div class="file-card">
+                    <div class="file-header">
+                        <div class="file-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="file-name">db_helper.dart</div>
+                    </div>
+                    <p class="file-purpose">Centralized database operations</p>
+                    <ul class="responsibilities">
+                        <li>Database initialization & management</li>
+                        <li>CRUD operations for all tables</li>
+                        <li>Premium status checking methods</li>
+                        <li>Export tracking methods</li>
+                        <li>Business logic (limits, validations)</li>
+                    </ul>
+                </div>
+                
+                <!-- File Card 2 -->
+                <div class="file-card">
+                    <div class="file-header">
+                        <div class="file-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="file-name">home_page.dart</div>
+                    </div>
+                    <p class="file-purpose">Main dashboard with shift overview</p>
+                    <ul class="responsibilities">
+                        <li>Navigation between pages</li>
+                        <li>Quick stats display (earnings, hours)</li>
+                        <li>Recent shifts list</li>
+                        <li>Add shift FAB</li>
+                        <li>Premium status indicator</li>
+                    </ul>
+                </div>
+                
+                <!-- File Card 3 -->
+                <div class="file-card">
+                    <div class="file-header">
+                        <div class="file-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="file-name">orgs_page.dart</div>
+                    </div>
+                    <p class="file-purpose">Manage organizations & sites</p>
+                    <ul class="responsibilities">
+                        <li>Add/edit organizations</li>
+                        <li>Organization limits enforcement</li>
+                        <li>Site management per organization</li>
+                        <li>Pay rate configuration</li>
+                        <li>Premium upgrade prompts</li>
+                    </ul>
+                </div>
+                
+                <!-- File Card 4 -->
+                <div class="file-card">
+                    <div class="file-header">
+                        <div class="file-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="file-name">reports_page.dart</div>
+                    </div>
+                    <p class="file-purpose">Generate reports & exports</p>
+                    <ul class="responsibilities">
+                        <li>Date range selection</li>
+                        <li>Shift filtering & display</li>
+                        <li>PDF/CSV export generation</li>
+                        <li>Export limits enforcement</li>
+                        <li>Premium upgrade flows</li>
+                    </ul>
+                </div>
+                
+                <!-- File Card 5 -->
+                <div class="file-card">
+                    <div class="file-header">
+                        <div class="file-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <div class="file-name">add_shift_page.dart</div>
+                    </div>
+                    <p class="file-purpose">Add new shift entries</p>
+                    <ul class="responsibilities">
+                        <li>Organization selection</li>
+                        <li>Site selection</li>
+                        <li>Date/time pickers</li>
+                        <li>Automatic rate calculation</li>
+                        <li>Shift type detection</li>
+                    </ul>
+                </div>
+                
+                <!-- File Card 6 -->
+                <div class="file-card">
+                    <div class="file-header">
+                        <div class="file-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="file-name">auth.dart</div>
+                    </div>
+                    <p class="file-purpose">User authentication</p>
+                    <ul class="responsibilities">
+                        <li>User registration</li>
+                        <li>Login/logout</li>
+                        <li>Password hashing</li>
+                        <li>Session management</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title">✨ Key Features</h2>
+            
+            <div class="features">
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Smart Shift Logging</h3>
+                        <p>Quickly log shifts with organization, site, and automatic rate calculation.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3>Multi-Org Management</h3>
+                        <p>Track shifts across multiple agencies and organizations in one place.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-file-export"></i>
+                        </div>
+                        <h3>Export Reports</h3>
+                        <p>Generate PDF/CSV reports for payroll verification with date filtering.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Earnings Overview</h3>
+                        <p>Visualize your earnings, hours worked, and shift patterns over time.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Cross-Platform</h3>
+                        <p>Built with Flutter for seamless iOS and Android experience.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3>Premium Features</h3>
+                        <p>Unlock unlimited organizations and exports with premium upgrade.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Screenshots Section -->
+    <section id="screenshots">
+        <div class="container">
+            <h2 class="section-title">📱 App Screenshots Showcase</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; color: var(--gray); font-size: 1.1rem;">Get a glimpse of Shiftly's clean, user-friendly interface designed for busy agency workers.</p>
+            
+            <div class="screenshots-showcase">
+                <div class="screenshot-grid">
+                    <div class="screenshot-item">
+                        <img src="https://via.placeholder.com/300x600/4361ee/ffffff?text=Dashboard" alt="Shiftly Dashboard showing quick stats and recent shifts">
+                        <p><strong>Dashboard Overview</strong><br>Your earnings, hours, and recent shifts at a glance with intuitive visual stats.</p>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="https://via.placeholder.com/300x600/4895ef/ffffff?text=Add+Shift" alt="Add Shift screen with organization and rate selection">
+                        <p><strong>Log a New Shift</strong><br>Quickly add shifts with organization selection and automatic rate calculation.</p>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="https://via.placeholder.com/300x600/3a0ca3/ffffff?text=Organizations" alt="Organizations page listing different healthcare agencies">
+                        <p><strong>Manage Organizations</strong><br>Track shifts across all your different employers in one centralized place.</p>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="https://via.placeholder.com/300x600/f72585/ffffff?text=Reports" alt="Reports page with date filter and export options">
+                        <p><strong>Generate Reports</strong><br>Filter your shifts by date and export detailed PDF/CSV reports for payroll verification.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategic Roadmap -->
+    <section id="roadmap">
+        <div class="container">
+            <h2 class="section-title">🗺️ Strategic Product Roadmap</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; color: var(--gray); font-size: 1.1rem;">Shiftly's development is guided by a clear strategic plan focusing on user needs and long-term growth.</p>
+            
+            <div class="roadmap-section">
+                <table class="roadmap-table">
+                    <thead>
+                        <tr>
+                            <th>Roadmap Phase</th>
+                            <th>Potential Features for Shiftly</th>
+                            <th>Strategic Goal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="roadmap-phase now">Now<br><small>(Next 3-6 months)</small></div>
+                            </td>
+                            <td>
+                                <ul class="roadmap-features">
+                                    <li class="premium">Premium feature: Photo attachment for shift proof</li>
+                                    <li>User feedback: In-app survey on new features</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <div class="roadmap-goal">
+                                    Solidify B2C revenue streams and build a deep understanding of what users value most.
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="roadmap-phase next">Next<br><small>(6-12 months)</small></div>
+                            </td>
+                            <td>
+                                <ul class="roadmap-features">
+                                    <li class="premium">Premium feature: Recurring/automated shifts</li>
+                                    <li class="technical">Technical: Cloud backup & multi-device sync</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <div class="roadmap-goal">
+                                    Increase premium subscription value and dramatically improve user retention.
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="roadmap-phase later">Later<br><small>(Future vision)</small></div>
+                            </td>
+                            <td>
+                                <ul class="roadmap-features">
+                                    <li class="b2b">B2B Feature: Team dashboard for managers</li>
+                                    <li class="b2b">Integration: Simple data export for payroll systems</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <div class="roadmap-goal">
+                                    Explore lucrative B2B licensing models and add enterprise-level value to the platform.
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- B2B Opportunity -->
+    <section id="b2b">
+        <div class="container">
+            <h2 class="section-title">🏢 B2B Opportunity with NHS Trusts</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; color: var(--gray); font-size: 1.1rem;">Your biggest long-term growth opportunity is selling Shiftly directly to NHS Trusts as a staff benefit or workforce management tool.</p>
+            
+            <div class="b2b-opportunity">
+                <h3 style="text-align: center; color: var(--secondary); margin-bottom: 2rem;">Why the timing is right for NHS adoption:</h3>
+                
+                <div class="b2b-points">
+                    <div class="b2b-point">
+                        <h4><i class="fas fa-laptop-medical" style="color: var(--primary); margin-right: 10px;"></i> Digital Transformation</h4>
+                        <p>The NHS has a strategic focus on "making better use of technology in health and care" to reduce administrative work. A tool that simplifies pay dispute resolution fits perfectly here.</p>
+                    </div>
+                    
+                    <div class="b2b-point">
+                        <h4><i class="fas fa-network-wired" style="color: var(--primary); margin-right: 10px;"></i> System-Working</h4>
+                        <p>NHS bodies are now required to cooperate on system-wide plans, including workforce plans. Shiftly could provide valuable data insights at a team or department level.</p>
+                    </div>
+                    
+                    <div class="b2b-point">
+                        <h4><i class="fas fa-user-friends" style="color: var(--primary); margin-right: 10px;"></i> Workforce Retention</h4>
+                        <p>Helping staff feel in control and fairly paid tackles a major pain point for NHS employers facing staffing challenges and retention issues.</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 3rem; padding: 2rem; background: rgba(67, 97, 238, 0.1); border-radius: var(--border-radius);">
+                    <h4 style="color: var(--secondary); margin-bottom: 1rem;">How to start exploring the B2B opportunity:</h4>
+                    <ul style="padding-left: 1.5rem;">
+                        <li style="margin-bottom: 0.8rem;"><strong>Informal Conversations:</strong> Use contacts in NHS HR, workforce, or finance roles to learn about their biggest headaches with temporary staff and pay disputes.</li>
+                        <li style="margin-bottom: 0.8rem;"><strong>Develop a "Shiftly for Trusts" Hypothesis:</strong> Outline what a B2B version might include based on conversations (manager dashboards, anonymized reporting, etc.).</li>
+                        <li><strong>Seek a Pilot:</strong> Offer a free, tailored pilot to one forward-thinking ward or department. A successful case study is your strongest sales tool.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Action Plan -->
+    <section id="action">
+        <div class="container">
+            <h2 class="section-title">🚀 Immediate Action Plan</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; color: var(--gray); font-size: 1.1rem;">Your foundation is strong. Here's what to focus on in the coming week:</p>
+            
+            <div class="action-plan">
+                <div class="action-steps">
+                    <div class="action-step">
+                        <div class="action-step-number">1</div>
+                        <h3>Draft Your Roadmap</h3>
+                        <p>Spend an hour creating a simple table outlining your "Now, Next, Later" plan to guide development priorities and team alignment.</p>
+                    </div>
+                    
+                    <div class="action-step">
+                        <div class="action-step-number">2</div>
+                        <h3>Send Exploratory Emails</h3>
+                        <p>Reach out to 2-3 NHS contacts to ask about workforce challenges. Focus on learning, not pitching the app yet.</p>
+                    </div>
+                    
+                    <div class="action-step">
+                        <div class="action-step-number">3</div>
+                        <h3>Add a Feedback Button</h3>
+                        <p>In your ProfilePage or settings, add a "Suggest a Feature" button that opens an email or simple form to collect user ideas directly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Shiftly</h3>
+                    <p>Never miss payment for hours worked again. A comprehensive shift tracking solution for agency professionals.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Core Features</h3>
+                    <ul class="footer-links">
+                        <li><a href="#data-flow">Smart Shift Logging</a></li>
+                        <li><a href="#data-flow">Report Generation</a></li>
+                        <li><a href="#core-files">Multi-Org Management</a></li>
+                        <li><a href="#features">Earnings Tracking</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>App Architecture</h3>
+                    <ul class="footer-links">
+                        <li><a href="#core-files">Database Layer</a></li>
+                        <li><a href="#core-files">UI Components</a></li>
+                        <li><a href="#core-files">Authentication</a></li>
+                        <li><a href="#core-files">Export Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 Shiftly. Designed for agency workers who deserve to be paid for every minute worked.</p>
+                <p>Built with Flutter | Ready for Initial Release</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple animation for feature cards on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe feature items
+            document.querySelectorAll('.feature-item').forEach(item => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(item);
+            });
+            
+            // Observe file cards
+            document.querySelectorAll('.file-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateX(-20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+            // Observe screenshot items
+            document.querySelectorAll('.screenshot-item').forEach(item => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(item);
+            });
+            
+            // Add delay to each card for staggered animation
+            document.querySelectorAll('.file-card').forEach((card, index) => {
+                card.style.transitionDelay = `${index * 0.1}s`;
+            });
+            
+            document.querySelectorAll('.feature-item').forEach((item, index) => {
+                item.style.transitionDelay = `${index * 0.1}s`;
+            });
+            
+            document.querySelectorAll('.screenshot-item').forEach((item, index) => {
+                item.style.transitionDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
